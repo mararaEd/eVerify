@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Officer {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   // "admin" | "officer"
+  status    String   // "active" | "inactive"
+  createdAt DateTime @default(now())
+}
+
+model Application {
+  id              String    @id
+  name            String
+  email           String
+  phone           String?
+  entityType      String    // "doctor" | "clinic" | "diagnostic_center"
+  applicationType String    // "new" | "renewal"
+  status          String    @default("pending") // "pending" | "verified" | "rejected"
+  documents       String    @default("[]") // JSON array
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
